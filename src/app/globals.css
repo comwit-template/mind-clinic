@@ -2,18 +2,60 @@
 @import "tw-animate-css";
 @import "./comwit-tokens.css";
 
-/* Project theme: override comwit-tokens.css L0 values here, without editing components.
+/* 윈슬로 테마. 이끼색 글자, 안개 흰 바탕, 옅은 밀색 면.
+   아래 색을 바꾸면 사이트와 관리자 전체가 바뀐다. 전역 요소 규칙은 @layer base 안에 둔다. */
+:root {
+  --canvas: #f1f2ee; /* 안개 */
+  --canvas-raised: #f8f9f6;
+  --canvas-overlay: #f8f9f6;
+  --surface-subtle: #e8eae3;
+  --fill: #e0e3d9;
+  --fill-strong: #cdd2c3;
 
-   :root {
-     --brand: #0b68ba;         Buttons, links, focus, and selection
-     --brand-strong: #08528f;  Hover
-     --radius-scale: 0.6;     Scale all radii
-   }
+  --ink: #2d3527; /* 이끼 */
+  --ink-soft: #4b5443;
+  --ink-muted: #646c5c;
+  --ink-subtle: #6c7463;
 
-   Put global element rules (button, h1, etc.) in @layer base. Unlayered rules
-   override Tailwind utilities and silently alter press states, focus rings, and fonts. */
+  --line: #d8dbd0;
+  --line-strong: #a5ac99;
+
+  --brand: #3a4432;
+  --brand-foreground: #f1f2ee;
+  --brand-strong: #262d20;
+  --brand-ink: #2d3527;
+  --brand-surface: #e6dfcc; /* 아주 옅은 밀 */
+
+  --wheat: #d9cdb0; /* 밀 */
+  --wheat-deep: #c5b48f;
+  --moss: #333c2c; /* 짙은 면 */
+  --mist: #f1f2ee;
+
+  --display-font: var(--font-sans);
+  --text-scale: 1.04;
+  --tracking-scale: 0.5;
+  /* 상자를 거의 쓰지 않는다. 쓰는 칸과 단추는 모서리만 아주 조금 눅인다. */
+  --radius: 2px;
+  --card-radius: 0px;
+  --sheet-radius: 0px;
+  --pill-radius: 2px;
+}
+
+@theme inline {
+  /* 로고 글자와 시각, 분에만 쓰는 가는 세리프. 한글은 프리텐다드로 넘어간다. */
+  --font-serif: "Spectral", var(--font-sans);
+  --color-wheat: var(--wheat);
+  --color-wheat-deep: var(--wheat-deep);
+  --color-moss: var(--moss);
+  --color-mist: var(--mist);
+}
 
 @layer base {
+  /* 한글이 낱말 가운데에서 끊기지 않게 한다. */
+  body {
+    word-break: keep-all;
+    overflow-wrap: break-word;
+  }
   /* Always reserve the page scrollbar's space so layouts keep the same width whether or
      not the page scrolls. Dialog scroll locks (react-remove-scroll) add a margin equal to
      the scrollbar width; the gutter already holds that space, so cancel the margin.
@@ -23,5 +65,72 @@
   }
   html body[data-scroll-locked] {
     margin-right: 0 !important;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* 시각과 분을 쓰는 가는 세리프 숫자. 줄마다 폭이 같다. */
+  .numeral {
+    font-family: var(--font-serif);
+    font-weight: 300;
+    font-feature-settings: "lnum", "tnum";
+    letter-spacing: -0.02em;
+  }
+  /* 들판이 바람을 타고 아주 조금 기울었다 돌아온다. 하늘은 비어 있어 갈대만 움직여 보인다. */
+  .sway {
+    animation: sway 11s ease-in-out infinite alternate;
+    transform-origin: bottom;
+  }
+  /* 이름이 바람에 실려 한 글자씩 온다. */
+  .drift {
+    animation: drift 1.9s cubic-bezier(0.16, 0.8, 0.24, 1) both;
+    animation-delay: calc(var(--order, 0) * 110ms);
+  }
+  /* 고른 말 아래에 밀색을 왼쪽부터 긋는다. */
+  .marked {
+    background: linear-gradient(var(--wheat), var(--wheat)) 0 88% / 0% 42% no-repeat;
+    transition: background-size 0.45s cubic-bezier(0.3, 0.7, 0.1, 1), color 0.2s;
+  }
+  .marked[aria-pressed="true"] {
+    background-size: 100% 42%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sway {
+      animation: none;
+    }
+    .drift {
+      animation-duration: 1ms;
+      animation-delay: 0ms;
+    }
+    .marked {
+      transition: none;
+    }
+  }
+}
+
+@keyframes sway {
+  from {
+    transform: scale(1.02) skewX(0.5deg);
+  }
+  to {
+    transform: scale(1.02) skewX(-0.9deg);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateX(-0.45em);
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    transform: none;
+    opacity: 1;
+    filter: none;
   }
 }
