@@ -4,8 +4,9 @@ import { clock, dayLabel } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
 import { Skeleton } from '@/lib/components/ui/skeleton'
 import { DAY_NOTE, groupTimes, type VisitTime } from '@/lib/clinic'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { pageTitle, Photo, VisitCalendar } from '@/services/app/_components'
+import { pageTitle, DoctorPhoto, VisitCalendar } from '@/services/app/_components'
 import type { Draft } from './use-draft'
 
 export function TimeStep({ draft }: { draft: Draft }) {
@@ -15,7 +16,7 @@ export function TimeStep({ draft }: { draft: Draft }) {
     <>
       <h1 className={pageTitle}>날짜와 시간 선택</h1>
       {able.length > 1 ? (
-        <div role="radiogroup" aria-label="의료진" className="no-scrollbar -mx-5 mt-6 flex gap-2 overflow-x-auto px-5 md:mx-0 md:mt-8 md:px-0">
+        <div role="radiogroup" aria-label="의료진" className="mt-6 grid grid-cols-2 gap-2 sm:flex sm:flex-wrap md:mt-8">
           {[null, ...able].map((item) => {
             const on = item?.id === doctor?.id
             return (
@@ -27,10 +28,10 @@ export function TimeStep({ draft }: { draft: Draft }) {
                 role="radio"
                 aria-checked={on}
                 onClick={() => go({ doctor: item?.slug ?? null, at: null })}
-                className={cn('flex h-16 shrink-0 items-center gap-3 rounded-control border pr-5 text-left', on ? 'border-foreground bg-primary-surface' : 'border-border hover:border-input', !item?.photo && 'pl-5')}
+                className={cn('flex h-16 min-w-0 shrink-0 items-center gap-2 rounded-control border pr-3 text-left md:gap-3 md:pr-5', on ? 'border-foreground bg-primary-surface' : 'border-border hover:border-input', !item && 'col-span-full', !item || (!sampleSite && !item.photo) ? 'pl-3 md:pl-5' : 'pl-2 md:pl-0')}
               >
-                {item?.photo ? <Photo image={item.photo} alt="" sizes="64px" className="h-full w-13 object-[50%_20%]" /> : null}
-                <span>
+                {item ? <DoctorPhoto image={item.photo} alt="" sizes="64px" className="aspect-[4/5] w-8 shrink-0 object-[50%_20%] md:w-12" /> : null}
+                <span className="whitespace-normal">
                   <span className="block text-body font-medium">{item?.name ?? '의료진 지정 안 함'}</span>
                   <span className="block text-caption font-normal text-muted-foreground">{item?.role ?? '전체 시간 보기'}</span>
                 </span>

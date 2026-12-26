@@ -1,3 +1,4 @@
+import { sampleSite } from '@/lib/site-mode'
 import type { ImageAsset } from '@/lib/image'
 import { cn } from '@/lib/utils'
 
@@ -28,6 +29,20 @@ export function Photo({
       loading={eager ? 'eager' : 'lazy'}
       fetchPriority={eager ? 'high' : undefined}
       className={cn('block bg-secondary object-cover', className)}
+    />
+  )
+}
+
+export function DoctorPhoto({ image, ...props }: Omit<Parameters<typeof Photo>[0], 'image'> & { image: ImageAsset | null }) {
+  if (image) return <Photo image={image} {...props} />
+  if (!sampleSite) return null
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'block border border-foreground/15 bg-foreground/3 bg-[linear-gradient(to_top_right,transparent_calc(50%-0.5px),var(--border)_50%,transparent_calc(50%+0.5px))]',
+        props.className,
+      )}
     />
   )
 }

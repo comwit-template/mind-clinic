@@ -4,8 +4,9 @@ import Link from 'next/link'
 import { clock, WEEKDAYS, weekday, workSpans, type Day } from '@/lib/booking'
 import { Button } from '@/lib/components/ui/button'
 import { weekRates, type Clinic, type Doctor } from '@/lib/clinic'
+import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
-import { container, pageTitle, Photo, sectionTitle } from '@/services/app/_components'
+import { container, pageTitle, DoctorPhoto, sectionTitle } from '@/services/app/_components'
 import { useClinic } from '@/services/app/state/clinic'
 
 export default function Doctors() {
@@ -16,24 +17,44 @@ export default function Doctors() {
     <div className="pt-8 md:pt-16">
       <h1 className={cn(container, pageTitle)}>의료진</h1>
       <div className={cn(container, 'mt-7 md:mt-14')}>
-        {doctors.map((doctor, index) => (
-          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-14 gap-x-10 gap-y-7 pb-16 md:pb-24 lg:scroll-mt-20 lg:gap-x-6', doctor.photo ? 'md:grid-cols-2 lg:grid-cols-12' : 'border-t border-border pt-6')}>
-            {doctor.photo ? <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} eager={index === 0} sizes="(min-width: 768px) 46vw, 100vw" className={cn('-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full lg:row-start-1', index % 2 ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-5 lg:col-start-2')} /> : null}
-            <div className={cn('flex flex-col lg:row-start-1', !doctor.photo ? 'max-w-2xl' : index % 2 ? 'lg:col-span-5 lg:col-start-2' : 'lg:col-span-5 lg:col-start-8')}>
-              <p className="text-label text-muted-foreground">{doctor.role}</p>
-              <h2 className={cn(pageTitle, 'mt-1')}>{doctor.name}</h2>
-              <p className="mt-4 text-title-lg font-normal text-pretty">{doctor.line}</p>
-              <p className="mt-3 max-w-md text-body text-pretty text-soft-foreground">{doctor.intro}</p>
-              {doctor.career.length ? (
-                <ul className="mt-8 border-t border-border text-label text-soft-foreground">
-                  {doctor.career.map((line) => <li key={line} className="border-b border-border py-3">{line}</li>)}
-                </ul>
-              ) : null}
-              <p className="mt-8 text-label text-muted-foreground lg:mt-6">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
-              <Button asChild className="mt-4 h-12 self-start px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
-            </div>
-          </section>
-        ))}
+        {doctors.map((doctor, index) => {
+          const showPhoto = sampleSite || !!doctor.photo
+          return (
+            <section
+              key={doctor.id}
+              id={doctor.slug}
+              className={cn(
+                'grid scroll-mt-14 gap-x-4 border-t border-border pt-4 pb-7 md:gap-x-10 md:pt-6 md:pb-24 lg:scroll-mt-20 lg:gap-x-6',
+                showPhoto && 'grid-cols-[4rem_1fr] md:grid-cols-2 md:border-t-0 md:pt-0 lg:grid-cols-12',
+              )}
+            >
+              <DoctorPhoto
+                image={doctor.photo}
+                alt={`${doctor.name} ${doctor.role}`}
+                eager={index === 0}
+                sizes="(min-width: 768px) 46vw, 64px"
+                className={cn('aspect-[4/5] w-full self-start lg:row-start-1', index % 2 ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-5 lg:col-start-2')}
+              />
+              <div className={cn('lg:row-start-1', showPhoto ? 'contents md:block lg:col-span-5' : 'max-w-2xl', showPhoto && (index % 2 ? 'lg:col-start-2' : 'lg:col-start-8'))}>
+                <div className="self-center">
+                  <p className="text-label text-muted-foreground">{doctor.role}</p>
+                  <h2 className={cn(pageTitle, 'mt-1')}>{doctor.name}</h2>
+                </div>
+                <div className="col-span-full flex flex-col">
+                  <p className="mt-3 text-title-lg md:mt-4 font-normal text-pretty">{doctor.line}</p>
+                  <p className="mt-2 max-w-md md:mt-3 text-body text-pretty text-soft-foreground">{doctor.intro}</p>
+                  {doctor.career.length ? (
+                    <ul className="mt-8 border-t border-border text-label text-soft-foreground">
+                      {doctor.career.map((line) => <li key={line} className="border-b border-border py-3">{line}</li>)}
+                    </ul>
+                  ) : null}
+                  <p className="mt-4 text-label text-muted-foreground md:mt-8 lg:mt-6">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
+                  <Button asChild className="mt-3 h-12 self-start md:mt-4 px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
+                </div>
+              </div>
+            </section>
+          )
+        })}
       </div>
       <Timetable clinic={info} doctors={doctors} />
     </div>
