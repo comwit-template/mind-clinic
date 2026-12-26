@@ -2,6 +2,7 @@
 
 import { Button } from '@/lib/components/ui/button'
 import { joinNote, type Clinic } from '@/lib/clinic'
+import { sampleSite } from '@/lib/site-mode'
 import { pageTitle, Photo } from '@/services/app/_components'
 import { useNote } from '@/services/app/state/note'
 import type { Draft } from './use-draft'
@@ -12,9 +13,10 @@ export function TreatmentStep({ clinic, draft: { treatment: picked, go } }: { cl
   return (
     <div className="lg:grid lg:grid-cols-[5fr_7fr] lg:gap-16">
       <div className="lg:sticky lg:top-32 lg:self-start">
-        <h1 className={pageTitle}>어떤 진료로<br />오시나요?</h1>
-        <p className="mt-4 text-body text-pretty text-soft-foreground">잘 모르겠으면 맨 위를 골라 주세요. 만나서 함께 정해요.</p>
-        {joinNote(note.picked, note.text) ? <p className="mt-3 text-label text-muted-foreground">적어 둔 글은 그대로 가지고 있어요.</p> : null}
+        <h1 className={pageTitle}>진료 선택</h1>
+        <p className="mt-4 text-body text-pretty text-soft-foreground">처음 방문하시면 ‘{clinic.treatments[0].name}’을 선택해 주세요.</p>
+        {sampleSite ? <p className="mt-3 text-label text-soft-foreground">예약 체험 중에는 병원에 신청이 전달되지 않습니다.</p> : null}
+        {joinNote(note.picked, note.text) ? <p className="mt-3 text-label text-muted-foreground">시간 선택 후 메모를 확인하거나 지울 수 있습니다.</p> : null}
       </div>
       <ul className="mt-8 border-t border-border md:mt-10 lg:mt-2">
         {clinic.treatments.map((treatment) => (

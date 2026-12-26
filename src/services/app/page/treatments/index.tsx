@@ -15,7 +15,8 @@ export default function Treatments() {
     <div className={cn(!info.fees.length && 'pb-24 md:pb-36')}>
       <div className={cn(container, 'pt-8 pb-10 md:pt-16 md:pb-24')}>
         <h1 className={pageTitle}>진료와 비용</h1>
-        <p className="mt-4 max-w-md text-body text-pretty text-soft-foreground md:text-title-md md:font-normal">병 이름을 몰라도 돼요. 오시는 까닭에 가까운 것을 고르세요.</p>
+        <p className="mt-4 max-w-md text-body text-pretty text-soft-foreground md:text-title-md md:font-normal">진료비는 상담 시간과 검사에 따라 달라집니다. 비용은 진료 당일 병원에서 결제합니다.</p>
+        {info.fees.length ? <Link href="#fees" className="mt-4 inline-flex min-h-11 items-center text-body underline underline-offset-4">비급여 비용 보기</Link> : null}
       </div>
       {info.treatments.map((treatment, index) => (
         <TreatmentRow key={treatment.id} treatment={treatment} flip={index % 2 === 1} doctors={doctors.filter(({ treatmentIds }) => treatmentIds.includes(treatment.id))} />
@@ -25,7 +26,7 @@ export default function Treatments() {
           <div className={cn(container, 'grid gap-7 py-14 md:grid-cols-[4fr_8fr] md:gap-16 md:py-28')}>
             <div>
               <h2 className={sectionTitle}>비급여 진료비용</h2>
-              <p className="mt-3 max-w-sm text-body text-pretty text-soft-foreground">건강보험이 되지 않는 진료의 비용이에요. 보험이 되는 진료는 상담 시간과 검사에 따라 달라져요. 궁금하면 오시기 전에 물어봐 주세요.</p>
+              <p className="mt-3 max-w-sm text-body text-pretty text-soft-foreground">건강보험을 적용하지 않는 항목입니다. 정확한 비용은 방문 전 병원에 문의해 주세요.</p>
             </div>
             <dl className="border-t border-input">
               {info.fees.map(({ name, price }) => (
@@ -53,10 +54,10 @@ function TreatmentRow({ treatment, flip, doctors }: { treatment: Treatment; flip
           <ol className="mt-7 border-t border-border">
             {treatment.steps.map((step) => <li key={step} className="border-b border-border py-3 text-body">{step}</li>)}
           </ol>
-          <h3 className="mt-7 text-label font-medium">미리 알아 두세요</h3>
+          <h3 className="mt-7 text-label font-medium">주의 사항</h3>
           <p className="mt-1.5 text-body-sm text-pretty text-soft-foreground">{treatment.caution}</p>
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 lg:mt-auto lg:pt-8">
-            <Button asChild className="h-12 px-7 text-body font-medium"><Link href={`/reserve?treatment=${treatment.id}`}>시각 고르기</Link></Button>
+            <Button asChild className="h-12 px-7 text-body font-medium"><Link href={`/reserve?treatment=${treatment.id}`}>날짜와 시간 선택</Link></Button>
             {doctors.length ? <p className="text-label text-muted-foreground">{doctors.map(({ name }) => name).join(' · ')}</p> : null}
           </div>
         </div>

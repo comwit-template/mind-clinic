@@ -13,8 +13,8 @@ export function RecentList() {
   if (!booking.recent.data.length) return null
   return (
     <section>
-      <h2 className={sectionTitle}>이 브라우저에서 신청한 예약</h2>
-      <p className="mt-2 text-label text-muted-foreground">견본이라 병원에는 접수되지 않았고, 적어 둔 글은 남기지 않았어요.</p>
+      <h2 className={sectionTitle}>최근 예약 체험 내역</h2>
+      <p className="mt-2 text-label text-muted-foreground">병원에 접수되지 않았습니다. 메모는 저장하지 않습니다.</p>
       <ul className="mt-6 divide-y divide-border border-y border-border">
         {booking.recent.data.map((item) => (
           <li key={item.id}>

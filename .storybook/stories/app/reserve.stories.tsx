@@ -22,7 +22,7 @@ export default meta
 type Story = StoryObj<typeof meta>
 export const Default: Story = { name: '진료 고르기' }
 export const Time: Story = {
-  name: '의사와 시각 고르기',
+  name: '날짜와 시간 선택',
   parameters: { nextjs: { navigation: { pathname: '/reserve', query: { treatment: first.id } } } },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
@@ -43,7 +43,7 @@ export const Note: Story = {
     const canvas = within(canvasElement)
     await userEvent.click(await canvas.findByRole('button', { name: sampleData.clinic.words.phrases[0] }))
     await userEvent.click(canvas.getAllByRole('button', { name: '다음' })[0])
-    await expect(await canvas.findByText('동의하거나 글을 비워 주세요.')).toBeVisible()
+    await expect(await canvas.findByText('메모 열람에 동의하거나 메모를 지우고 건너뛰어 주세요.')).toBeVisible()
   },
 }
 export const Skipped: Story = {
@@ -52,6 +52,6 @@ export const Skipped: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement)
     await userEvent.click(await canvas.findByRole('button', { name: /건너뛰기/ }))
-    await expect(await canvas.findByRole('heading', { name: '누가 오시나요?' })).toBeVisible()
+    await expect(await canvas.findByRole('heading', { name: '예약자 정보' })).toBeVisible()
   },
 }

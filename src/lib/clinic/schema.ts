@@ -138,7 +138,7 @@ export const doctorSchema = z.object({
   role: text(20, '직함'),
   line: text(60, '한 줄 소개'),
   intro: text(300, '소개'),
-  photo: imageSchema,
+  photo: imageSchema.nullable(),
   /** 자격과 약력. 확인한 것만 적는다. */
   career: z.array(text(60, '약력')).max(12, '약력은 열두 줄까지 적을 수 있어요.'),
   treatmentIds: z.array(itemId).min(1, '맡는 진료를 하나 넘게 골라 주세요.').max(20),

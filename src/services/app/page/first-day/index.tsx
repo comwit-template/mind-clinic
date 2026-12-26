@@ -27,7 +27,7 @@ export default function FirstDay() {
       </ol>
       {guides.length ? (
         <section className={cn(container, 'mt-24 grid gap-8 md:mt-44 lg:grid-cols-[4fr_8fr] lg:gap-6')}>
-          <h2 className={sectionTitle}>오기 전에<br />궁금한 것</h2>
+          <h2 className={sectionTitle}>자주 묻는 질문</h2>
           <dl className="border-t border-border">
             {guides.map(({ title, text }) => (
               <div key={title} className="grid gap-x-8 gap-y-2 border-b border-border py-6 md:grid-cols-[2fr_3fr] md:py-8">
@@ -39,7 +39,7 @@ export default function FirstDay() {
         </section>
       ) : null}
       <div className={cn(container, 'mt-14 md:mt-20')}>
-        <Button asChild className="h-13 px-7 text-body font-medium"><Link href={`/reserve?treatment=${treatments[0].id}`}>{treatments[0].name} 예약하기</Link></Button>
+        <Button asChild className="h-13 px-7 text-body font-medium"><Link href={`/reserve?treatment=${treatments[0].id}`}>{treatments[0].name} 시간 선택</Link></Button>
       </div>
     </div>
   )

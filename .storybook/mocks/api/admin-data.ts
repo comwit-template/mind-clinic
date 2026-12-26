@@ -30,7 +30,7 @@ function make() {
         bookings.push({
           id: `b${count}`, code: `A${String(count % 90 + 10)}W-NSL${2 + (count % 8)}`, doctorId: doctor.id, doctorName: doctor.name, treatment: treatment.name,
           day, start, minutes: treatment.minutes, name: NAMES[count % NAMES.length], phone: '010-0000-0000', memo: MEMOS[count % MEMOS.length], noted: MEMOS[count % MEMOS.length] !== '',
-          answers: [{ label: '어떻게 연락드릴까요?', value: count % 3 ? '문자로 주세요' : '전화도 괜찮아요' }],
+          answers: [{ label: '어떻게 연락드릴까요?', value: count % 3 ? '문자로 부탁드립니다' : '전화도 괜찮습니다' }],
           status, note: '', createdLabel: `${addDays(day < now.day ? day : now.day, -1 - (weekday(day) % 3)).replaceAll('-', '. ')}. 14:2${count % 10}`,
         })
       }

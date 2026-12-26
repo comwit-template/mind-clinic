@@ -3,7 +3,7 @@ import { buildMetadata } from "@/lib/seo";
 import { PageBones } from "@/services/app/_components";
 import Treatments from "@/services/app/page/treatments";
 
-export const metadata = buildMetadata({ title: "진료와 비용", description: "진료마다 걸리는 시간과 순서, 미리 알아 둘 점, 비급여 비용을 적었어요.", path: "/treatments" });
+export const metadata = buildMetadata({ title: "진료와 비용", description: "진료별 소요 시간과 절차, 주의 사항과 비급여 비용을 안내합니다.", path: "/treatments" });
 
 export default function Page() {
   return (

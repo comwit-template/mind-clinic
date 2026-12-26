@@ -44,7 +44,7 @@ function ReserveSteps({ view }: { view: ClinicView }) {
       name: person.name.trim() ? undefined : '이름을 적어 주세요.',
       phone: phone.success ? undefined : '전화번호를 확인해 주세요.',
       answers: 'error' in read ? read.error : undefined,
-      agreed: person.agreed ? undefined : '동의해야 신청할 수 있어요.',
+      agreed: person.agreed ? undefined : '예약 신청에는 개인정보 수집·이용 동의가 필요합니다.',
     }
     setErrors(found)
     const first = (['name', 'phone', 'answers', 'agreed'] as const).find((key) => found[key])
@@ -55,7 +55,7 @@ function ReserveSteps({ view }: { view: ClinicView }) {
   /** 적은 것이 있으면 동의를 받아야 다음으로 간다. */
   function checkNote(): boolean {
     const good = !memo || noteAgreed
-    setNoteError(good ? undefined : '동의하거나 글을 비워 주세요.')
+    setNoteError(good ? undefined : '메모 열람에 동의하거나 메모를 지우고 건너뛰어 주세요.')
     if (!good) document.getElementById('note-agreed')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
     return good
   }

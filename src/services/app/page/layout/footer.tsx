@@ -3,7 +3,6 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { Clinic } from '@/lib/clinic'
-import { sampleSite } from '@/lib/site-mode'
 import { cn } from '@/lib/utils'
 import { container, HelpLines, WindName } from '@/services/app/_components'
 import { menu } from './menu'
@@ -37,7 +36,6 @@ export function Footer({ clinic }: { clinic: Clinic }) {
             </ul>
           </nav>
         </div>
-        {sampleSite ? <p className="mt-8 text-caption text-mist/75">견본 사이트예요. 병원과 의료진, 예약 현황은 가상이고 사진은 AI로 만들었어요.</p> : null}
         <WindName name={clinic.name} className="mt-12 md:mt-16" />
       </div>
     </footer>

@@ -17,9 +17,9 @@ export default function Doctors() {
       <h1 className={cn(container, pageTitle)}>의료진</h1>
       <div className={cn(container, 'mt-7 md:mt-14')}>
         {doctors.map((doctor, index) => (
-          <section key={doctor.id} id={doctor.slug} className="grid scroll-mt-14 gap-x-10 gap-y-7 pb-16 md:grid-cols-[1fr_1fr] md:pb-24 lg:scroll-mt-20 lg:grid-cols-12 lg:gap-x-6">
-            <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} eager={index === 0} sizes="(min-width: 768px) 46vw, 100vw" className={cn('-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full lg:row-start-1', index % 2 ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-5 lg:col-start-2')} />
-            <div className={cn('flex flex-col lg:row-start-1', index % 2 ? 'lg:col-span-5 lg:col-start-2' : 'lg:col-span-5 lg:col-start-8')}>
+          <section key={doctor.id} id={doctor.slug} className={cn('grid scroll-mt-14 gap-x-10 gap-y-7 pb-16 md:pb-24 lg:scroll-mt-20 lg:gap-x-6', doctor.photo ? 'md:grid-cols-2 lg:grid-cols-12' : 'border-t border-border pt-6')}>
+            {doctor.photo ? <Photo image={doctor.photo} alt={`${doctor.name} ${doctor.role}`} eager={index === 0} sizes="(min-width: 768px) 46vw, 100vw" className={cn('-mx-5 aspect-[4/5] w-[calc(100%+2.5rem)] max-w-none sm:mx-0 sm:w-full lg:row-start-1', index % 2 ? 'lg:col-span-5 lg:col-start-8' : 'lg:col-span-5 lg:col-start-2')} /> : null}
+            <div className={cn('flex flex-col lg:row-start-1', !doctor.photo ? 'max-w-2xl' : index % 2 ? 'lg:col-span-5 lg:col-start-2' : 'lg:col-span-5 lg:col-start-8')}>
               <p className="text-label text-muted-foreground">{doctor.role}</p>
               <h2 className={cn(pageTitle, 'mt-1')}>{doctor.name}</h2>
               <p className="mt-4 text-title-lg font-normal text-pretty">{doctor.line}</p>
@@ -29,8 +29,8 @@ export default function Doctors() {
                   {doctor.career.map((line) => <li key={line} className="border-b border-border py-3">{line}</li>)}
                 </ul>
               ) : null}
-              <p className="mt-8 text-label text-muted-foreground lg:mt-auto">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
-              <Button asChild className="mt-4 h-12 self-start px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 예약</Link></Button>
+              <p className="mt-8 text-label text-muted-foreground lg:mt-6">{info.treatments.filter(({ id }) => doctor.treatmentIds.includes(id)).map(({ name }) => name).join(' · ')}</p>
+              <Button asChild className="mt-4 h-12 self-start px-7 text-body font-medium"><Link href={`/reserve?doctor=${doctor.slug}`}>{doctor.name} 진료 선택</Link></Button>
             </div>
           </section>
         ))}
@@ -53,7 +53,7 @@ function Timetable({ clinic, doctors }: { clinic: Clinic; doctors: Doctor[] }) {
           <table className="w-full min-w-[43rem] border-t border-input tabular-nums">
             <thead>
               <tr className="border-b border-input text-label">
-                <th scope="col" className="sticky left-0 z-raised w-24 bg-primary-surface py-3 text-left font-normal text-soft-foreground">이름</th>
+                <th scope="col" className="sticky left-0 z-raised w-24 bg-primary-surface py-3 text-left font-normal text-soft-foreground">담당</th>
                 {week.map((day) => <th key={day} scope="col" className="py-3 text-left font-normal text-soft-foreground">{WEEKDAYS[weekday(day)]}</th>)}
               </tr>
             </thead>

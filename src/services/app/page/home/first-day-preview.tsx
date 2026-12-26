@@ -15,7 +15,7 @@ export function FirstDayPreview({ firstDay: { title, text, scenes } }: { firstDa
         <div className="flex flex-col items-start">
           <h2 className={sectionTitle}>{title}</h2>
           {text ? <p className="mt-4 max-w-sm text-body text-pretty text-soft-foreground">{text}</p> : null}
-          <Link href="/first-day" className={cn(textLink, 'mt-3 lg:mt-auto')}>차례로 보기</Link>
+          <Link href="/first-day" className={cn(textLink, 'mt-3 lg:mt-auto')}>첫 방문 절차 보기</Link>
         </div>
         <ul className="grid grid-cols-2 gap-3 md:gap-6">
           {rest.map(({ name, when, image }) => (

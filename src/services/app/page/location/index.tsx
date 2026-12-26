@@ -43,7 +43,7 @@ export default function Location() {
           <HoursTable hours={hours} className="mt-5" />
         </section>
         <section>
-          <h2 className={sectionTitle}>오기 전에 궁금한 것</h2>
+          <h2 className={sectionTitle}>자주 묻는 질문</h2>
           <Guides rows={guides} className="mt-5" />
         </section>
       </div>
@@ -74,12 +74,12 @@ function CopyButton({ text }: { text: string }) {
       onClick={() =>
         navigator.clipboard.writeText(text).then(
           () => setCopied(true),
-          () => toast.error('복사하지 못했어요. 주소를 길게 눌러 주세요.'),
+          () => toast.error('주소를 복사하지 못했습니다. 주소를 직접 선택해 주세요.'),
         )
       }
     >
       {copied ? <CheckIcon /> : <CopyIcon />}
-      {copied ? '복사했어요' : '주소 복사'}
+      {copied ? '복사 완료' : '주소 복사'}
     </Button>
   )
 }
